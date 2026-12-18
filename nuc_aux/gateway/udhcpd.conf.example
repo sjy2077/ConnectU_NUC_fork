@@ -1,0 +1,22 @@
+# LAN 内网 DHCP 配置（配合 nat-up.sh 的 LAN_IP / LAN 口使用）
+# 部署时复制为 udhcpd.conf，按实际网段改；udhcpd 只服务 LAN 侧，不碰 WAN 认证口。
+
+# 地址池（与 LAN_IP 同网段）
+start 192.168.10.100
+end 192.168.10.200
+
+# 接内网的网卡（对应 nat-up.sh 的 LAN）
+interface eth1
+
+pidfile /var/run/udhcpd.pid
+lease_file /root/nat/udhcpd.leases
+
+# 下发给内网设备的 DNS（公网公共 DNS；如学校有指定 DNS 可替换）
+opt dns 223.5.5.5 119.29.29.29
+opt subnet 255.255.255.0
+# 网关 = 板子 LAN 口地址（nat-up.sh 的 LAN_IP）
+opt router 192.168.10.1
+opt lease 7200
+
+# 静态绑定（可选）：static_lease <MAC 地址> <固定 IP>
+# static_lease aa:bb:cc:dd:ee:ff 192.168.10.101

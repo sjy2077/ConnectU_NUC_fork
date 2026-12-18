@@ -1,0 +1,48 @@
+#!/bin/sh
+# SysV 开机自启：NAT 网关。
+# 启动顺序排在认证脚本之后（WAN 先认证上线，LAN 再挂共享）。
+# Buildroot / sysvinit 板子注意：仅放进 /etc/init.d/ 不会被执行，
+# 必须在 /etc/rcS.d/（或 /etc/rc5.d/）建同名软链接，见 install.sh。
+export PATH=/sbin:/bin:/usr/sbin:/usr/bin
+
+DIR=${NAT_DIR:-/root/nat}
+PIDF=/var/run/nat-watch.pid
+DHCPD_CONF=${DHCPD_CONF:-$DIR/udhcpd.conf}
+LAN_IP=${LAN_IP:-192.168.10.1}
+WAN=${WAN:-eth0}
+
+case "$1" in
+	start)
+		"$DIR/nat-up.sh"
+
+		if command -v udhcpd >/dev/null 2>&1; then
+			if [ -f /var/run/udhcpd.pid ] && kill -0 "$(cat /var/run/udhcpd.pid)" 2>/dev/null; then
+				:
+			else
+				udhcpd -I "$LAN_IP" "$DHCPD_CONF"
+			fi
+		fi
+
+		if [ -f "$PIDF" ] && kill -0 "$(cat "$PIDF")" 2>/dev/null; then
+			echo "already running"
+		else
+			"$DIR/nat-watch.sh" >/var/log/nat-watch.log 2>&1 &
+			echo $! > "$PIDF"
+		fi
+		;;
+	stop)
+		[ -f "$PIDF" ] && kill "$(cat "$PIDF")" 2>/dev/null
+		rm -f "$PIDF"
+		[ -f /var/run/udhcpd.pid ] && kill "$(cat /var/run/udhcpd.pid)" 2>/dev/null
+		iptables -t nat -D POSTROUTING -o "$WAN" -j MASQUERADE 2>/dev/null
+		;;
+	restart)
+		"$0" stop
+		sleep 1
+		"$0" start
+		;;
+	*)
+		echo "usage: $0 {start|stop|restart}"
+		exit 1
+		;;
+esac

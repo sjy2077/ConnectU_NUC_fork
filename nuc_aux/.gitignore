@@ -2,6 +2,9 @@
 mentohust.log
 *.log
 
+# FUSE / 临时挂载残留
+.fuse*
+
 # PyInstaller 构建产物与中间文件
 dist/
 build/work-*/

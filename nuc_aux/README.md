@@ -29,6 +29,7 @@ nuc_aux/
       mentohust.py         # 进程封装、参数映射、日志状态解析
   schools/nuc/config.toml  # 学校配置（external / ruijie-l2）
   demo/                    # mock 演示，不连校园网即可跑通链路
+  gateway/                 # 可选：单认证 IP 多设备共享的 Linux NAT 网关脚本
   build/
     build-linux.sh         # Linux 一键构建
     build-windows.bat      # Windows 一键构建
@@ -85,6 +86,16 @@ build\build-windows.bat
 
 > 二层认证依赖底层抓包（libpcap / WinPcap/Npcap）。设备能联网（ping 通）不等于
 > 认证链路可用；是否支持取决于后端兼容客户端与本机权限，不只是操作系统。
+
+## 可选：单认证 IP 多设备共享（NAT 网关）
+
+盒子认证上线后，若要让 LAN 口下挂的多台设备共享这一个已认证 IP 出网，
+使用 [`gateway/`](./gateway/README.md) 下的 Linux NAT 脚本：MASQUERADE 地址伪装、
+FORWARD 转发、DNS 劫持、udhcpd 内网 DHCP 与 60s 看护。
+
+- 仅 Linux；Windows 共享走系统 ICS，路由器共享走 OpenWrt 等内置认证方案；
+- 目标机器必须装有 iptables（或 nftables 兼容层）并带 nat/conntrack 内核模块；
+- NAT 只做伪装，不替代认证；服务端私接/多终端检测仍可能拒绝共享。
 
 ## 后端依赖（mentohust）
 
