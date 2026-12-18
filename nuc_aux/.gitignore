@@ -1,0 +1,10 @@
+# 运行时认证日志（含本机认证过程，不入库）
+mentohust.log
+*.log
+
+# PyInstaller 构建产物与中间文件
+dist/
+build/work-*/
+build/spec-*/
+__pycache__/
+*.py[cod]

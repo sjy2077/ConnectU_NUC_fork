@@ -1,0 +1,1 @@
+{"schema":1,"school_id":"nuc","school_name":"中北大学（有线墙口）","protocol":"ruijie-l2","program":"./mock-mentohust.sh","arguments":["-a","1","-d","0","-v","0.00"],"username":"student-id","options":{"nic":"eth0","wait_seconds":6}}

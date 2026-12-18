@@ -1,0 +1,28 @@
+schema = 1
+id = "nuc"
+name = "中北大学（有线墙口）"
+portal_driver = "external"
+identity_driver = "local"
+requires_external = true
+verified = false
+
+[external]
+program = "mentohust"
+protocol = "ruijie-l2"
+# 本机绑定的有线网卡（执行器读取；不写进主仓内置示例）
+nic = "eth0"
+# 固定开关：锐捷组播 / 认证前已由系统 DHCP 取地址 / 版本兼容 xrgsu / 失败无限重试
+arguments = [
+    "-a", "1",
+    "-d", "0",
+    "-v", "0.00",
+    "-l", "0",
+    "-t", "8",
+    "-e", "30",
+    "-r", "15",
+]
+
+[connectivity]
+enabled = true
+hosts = ["www.bing.com", "114.114.114", "223.5.5.5"]
+timeout_seconds = 3

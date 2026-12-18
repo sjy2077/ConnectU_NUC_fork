@@ -1,4 +1,16 @@
-# ConnectU
+# ConnectU_NUC_fork
+
+> **本仓库是 [Tang-haohan/ConnectU](https://github.com/Tang-haohan/ConnectU) 的 fork**，在此独立维护
+> 中北大学（有线墙口，锐捷私有二层 Supplicant）的二级认证辅助程序。
+> 上游主仓只做 HTTP/HTTPS Web 门户认证；二层认证执行器、进程看护与状态解析按作者建议
+> 放在本 fork 内维护，详见 Issue [#4](https://github.com/Tang-haohan/ConnectU/issues/4)。
+>
+> - 辅助程序源码：[`nuc_aux/`](./nuc_aux/README.md)
+> - 上游原有核心代码与文档保持不变，下方为上游 README 原文。
+
+---
+
+# ConnectU（上游原文）
 
 通用的校园网认证脚本。
 
